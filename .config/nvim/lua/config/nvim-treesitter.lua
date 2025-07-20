@@ -8,7 +8,7 @@ nvim_treesitter.setup {
 
 	-- One of "all", "maintained" (parsers with maintainers), or a list of languages
 	ensure_installed = {
-		'vim', 'regex', 'http', 'bash', 'markdown', 'html', 'css', 'json', 'yaml', 'comment', 'dockerfile', 'help',
+		'vim', 'regex', 'http', 'bash', 'markdown', 'html', 'css', 'json', 'yaml', 'comment', 'dockerfile',
 		'javascript', 'typescript', 'python', 'java', 'kotlin', 'lua', 'php',
 		'c', 'cpp', 'c_sharp', 'rust', 'perl', 'dart', 'go', 'scala', 'haskell',
 		'vue', 'jsdoc', 'gdscript'
