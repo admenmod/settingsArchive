@@ -67,5 +67,7 @@ nnoremap <silent> ]L :llast<CR>
 
 nnoremap <silent> <C-p> <cmd>b #<CR><cmd>bd #<CR>
 
+nnoremap <silent> <leader>ff <cmd>call CocAction('format')<CR>
+
 
 map! <F11> <Nop>;

@@ -52,6 +52,8 @@ colorscheme vscode
 " set sessionoptions=blank,buffers,curdir,folds,help,tabpages,winsize,terminal
 set sessionoptions=blank,buffers,curdir,help,tabpages,winsize,terminal
 
+set signcolumn=yes
+
 let g:rooter_resolve_links = 1
 let g:rooter_patterns = ['package.json', 'Makefile', '.git', '_darcs', '.hg', '.bzr', '.svn']
 
@@ -67,3 +69,8 @@ let g:neotree_file_icon_char_symlink = ''
 
 
 "autocmd VimEnter * call co-neovim#activate()
+
+
+highlight CocFloating guibg=#333333
+highlight DapUIWatchesError guibg=#333333
+highlight FgCocFloatBorderBgCocFloating gui=bold guifg=#777777

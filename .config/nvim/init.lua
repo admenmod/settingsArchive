@@ -7,3 +7,5 @@ end
 require('plugins')
 require('settings')
 require('keymaps')
+
+require('saf')

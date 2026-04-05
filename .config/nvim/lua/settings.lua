@@ -36,10 +36,14 @@ opt.softtabstop = 4
 -- opt.foldenable = false
 opt.foldnestmax = 10
 opt.foldlevel = 0
-opt.foldcolumn = '3'
+opt.foldcolumn = '2'
 opt.foldmethod = 'manual'
 
--- opt.list = true
+
+-- cmd [[ set list lcs=tab:\|\ ]]
+opt.list = true
+opt.listchars:append('tab:▏  ')
+-- opt.listchars:append('tab:▕  ') --␣ ░ ▒ ▓  █   ▁▂▃▄▅▆▇█▉▊▋▌▍▎▏▐░▒▓▔▕𝌴 │
 -- opt.listchars:append('tab:├──,multispace:▕...,trail:~') --␣ ░ ▒ ▓  █   ▁▂▃▄▅▆▇█▉▊▋▌▍▎▏▐░▒▓▔▕𝌴 │
 -- opt.listchars:append('tab:  ▕,trail:␣') --␣ ░ ▒ ▓  █   ▁▂▃▄▅▆▇█▉▊▋▌▍▎▏▐░▒▓▔▕𝌴
 -- opt.listchars:append('eol:↵,tab:│ ,multispace:│...,trail:~') --␣
@@ -78,7 +82,9 @@ require('config/neo-tree')
 require('config/lualine')
 require('config/bufferline')
 require('config/nvim-treesitter')
+-- require('config/nvim-treesitter-context')
 require('config/todo-comments')
+-- require('config/wilder-nvim')
 
 cmd 'source ~/.config/nvim/lua/config/coc.nvim.vim'
 cmd 'source ~/.config/nvim/lua/config/vim-startify.vim'

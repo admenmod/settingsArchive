@@ -28,7 +28,7 @@ end
 return require('packer').startup(function()
 	use { 'wbthomason/packer.nvim', opt = true }
 
-	use 'kyazdani42/nvim-web-devicons'
+	use 'nvim-tree/nvim-web-devicons'
 
 
 	use 'Mofiqul/vscode.nvim'
@@ -50,9 +50,9 @@ return require('packer').startup(function()
 
 	use 'metakirby5/codi.vim'
 
-	use { 'nvim-lualine/lualine.nvim', requires = { 'kyazdani42/nvim-web-devicons', opt = true } }
-	use { 'akinsho/bufferline.nvim', requires = 'kyazdani42/nvim-web-devicons' }
-	-- use { 'willothy/nvim-cokeline', requires = 'kyazdani42/nvim-web-devicons' }
+	use { 'nvim-lualine/lualine.nvim', requires = { 'nvim-tree/nvim-web-devicons', opt = true } }
+	use { 'akinsho/bufferline.nvim', requires = 'nvim-tree/nvim-web-devicons' }
+	-- use { 'willothy/nvim-cokeline', requires = 'nvim-tree/nvim-web-devicons' }
 
 
 	-- use { 'folke/trouble.nvim', requires = 'nvim-tree/nvim-web-devicons',
@@ -145,8 +145,36 @@ return require('packer').startup(function()
 	use 'https://tpope.io/vim/fugitive.git'
 	use 'lewis6991/gitsigns.nvim'
 
-	use { 'nvim-treesitter/nvim-treesitter', run = 'TSUpdate' }
-	use { 'nvim-treesitter/playground' }
+	-- use { 'nvim-treesitter/nvim-treesitter-context' }
+	use 'nvim-treesitter/playground'
+
+	-- В packer/lazy.nvim
+	use 'nvim-treesitter/nvim-treesitter'
+
+	use { "bbfh-dev/tree-sitter-mcfunction", config = function()
+		local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
+		parser_config.mcfunction = {
+			install_info = {
+				url = "https://github.com/bbfh-dev/tree-sitter-mcfunction",
+				files = { "src/parser.c" },
+				branch = "main",
+				generate_requires_npm = false, -- stand-alone parser without npm dependencies
+				requires_generate_from_grammar = false, -- folder contains pre-generated src/parser.c
+				queries = "queries/mcfunction",
+			},
+		}
+
+		vim.filetype.add({
+			extension = {
+				mcfunction = "mcfunction",
+			},
+		})
+	end }
+
+	use 'rhysd/git-messenger.vim'
+
+	-- use { 'gelguy/wilder.nvim', requires = { 'romgrk/fzy-lua-native' } }
+
 
 	use { 'neoclide/coc.nvim', branch = 'release' }
 
@@ -155,18 +183,30 @@ return require('packer').startup(function()
 	-- }
 
 
-	-- use { 'kyazdani42/nvim-tree.lua', requires = 'kyazdani42/nvim-web-devicons', config = function()
+	-- use { 'kyazdani42/nvim-tree.lua', requires = 'nvim-tree/nvim-web-devicons', config = function()
 	--	require('nvim-tree').setup({}) end
 	-- }
 
 	use {
 		'nvim-neo-tree/neo-tree.nvim',
-		branch = 'v2.x',
+		branch = 'v3.x',
 		requires = {
 			'nvim-lua/plenary.nvim',
-			'kyazdani42/nvim-web-devicons', -- not strictly required, but recommended
+			'nvim-tree/nvim-web-devicons',
 			'MunifTanjim/nui.nvim',
-		}
+		},
+		config = function()
+			require('neo-tree').setup({
+				filesystem = {
+					follow_current_file = { enabled = true },
+					filtered_items = {
+						hide_dotfiles = false,
+						hide_gitignored = false,
+					},
+				},
+				close_if_last_window = true,
+			})
+		end,
 	}
 
 	-- use { 'folke/neodev.nvim', config = function ()

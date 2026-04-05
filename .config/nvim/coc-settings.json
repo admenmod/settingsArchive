@@ -1,14 +1,23 @@
 {
-  "snippets.ultisnips.pythonPrompt": false,
-  "sumneko-lua.serverDir": "/usr/lib/lua-language-server",
-  "sumneko-lua.enableNvimLuaDev": true,
-  "godot.lsp_server_port": 6005,
-  "languageserver": {
-    "godot": {
-      "host": "127.0.0.1",
-      "filetypes": ["gd", "gdscript", "gdscript3"],
-      "port": 6005
-    }
-  },
-  "tsserver.tsdk": "/usr/lib/node_modules/typescript/lib"
+	"rust-analyzer.server.path": "$HOME/.cargo/bin/rust-analyzer",
+	"workspace.ignoredFolders": [
+		"$HOME",
+		"$HOME/.cargo/**",
+		"$HOME/.rustup/**"
+	],
+	// "floatFactory.floatConfig": { "border": true },
+	"snippets.ultisnips.pythonPrompt": false,
+	"sumneko-lua.serverDir": "/usr/lib/lua-language-server",
+	"sumneko-lua.enableNvimLuaDev": true,
+	"tsserver.locale": "ru",
+	"tsserver.tsdk": "/home/admenmod/.config/coc/extensions/node_modules/coc-tsserver/node_modules/typescript/lib",
+	"typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": true,
+
+	"languageserver": {
+		"mcfunction": {
+			"command": "spyglassmc-language-server",
+			"filetypes": ["mcfunction"],
+			"rootPatterns": ["pack.mcmeta"]
+		}
+	}
 }

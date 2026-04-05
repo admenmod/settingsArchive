@@ -28,3 +28,23 @@ nvim_treesitter.setup {
 		additional_vim_regex_highlighting = true
 	}
 }
+
+
+-- -- Кастомный mcfunction парсер
+-- local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
+-- parser_config.mcfunction = {
+-- 	install_info = {
+-- 		url = "https://github.com/bbfh-dev/tree-sitter-mcfunction",
+-- 		files = { "src/parser.c" },
+-- 		branch = "main",
+-- 		generate_requires_npm = false,
+-- 		requires_generate_from_grammar = false,
+-- 	},
+-- }
+--
+-- -- Filetype для .mcfunction
+-- vim.filetype.add({
+-- 	extension = {
+-- 		mcfunction = "mcfunction",
+-- 	},
+-- })
