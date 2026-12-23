@@ -5,3 +5,23 @@ endsnippet
 snippet NOTIFICATION "public static readonly NOTIFICATION_...: number;"
 public static readonly NOTIFICATION_${1:...} = ${2:number};
 endsnippet
+
+snippet _load "(method) static Scene._init(): Promise<void>"
+protected static override async _load(scene: typeof this): Promise<void> {${1}}
+endsnippet
+
+snippet _init "(method) Scene._init(): Promise<void>"
+protected override async _init(): Promise<void> {${1}}
+endsnippet
+
+snippet _ready "(method) Scene._ready(): void"
+protected override _ready(): void {${1}}
+endsnippet
+
+
+# snippet __vec "__tools__"
+# if(arguments.length === 1) {
+# 	if(typeof arguments[0] === 'object') { this.x ${1:=} arguments[0].x; this.y $1 arguments[0].y; }
+# 	else { this.x $1 arguments[0]; this.y $1 arguments[0]; }
+# } else { this.x $1 arguments[0]; this.y $1 arguments[1]; }
+# endsnippet

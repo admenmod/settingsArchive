@@ -1,5 +1,5 @@
 nnoremap <leader>l :nohlsearch<CR>
-vnoremap <leader>/ y/\\V<C-r>"<CR>
+vnoremap <leader>/ y/\V<C-r>"<CR>
 nnoremap <leader>s <cmd>%s/\v\s+$//g<CR><cmd>nohlsearch<CR>
 
 nnoremap [o <cmd>bprevious<CR>
@@ -10,9 +10,10 @@ nnoremap <C-t> <cmd>Neotree toggle<CR>
 nnoremap <C-l> <cmd>UndotreeToggle<CR>
 nnoremap <C-h> <cmd>Gitsigns blame_line<CR>
 
-" nnoremap ]<space> @="\"=\"\\"\n"<CR>p
-nnoremap <silent> ]<space> "="\n"<CR>]p
-nnoremap <silent> [<space> "="\n"<CR>[p
+nnoremap <silent> ]<space> "="
+"<CR>]p
+nnoremap <silent> [<space> "="
+"<CR>[p
 
 
 imap <C-_> <Esc><Esc>gcci
@@ -36,7 +37,8 @@ nnoremap <silent> ,co :copen<CR>
 nnoremap <Tab> <cmd>BufferLineCycleNext<CR>
 nnoremap <S-Tab> <cmd>BufferLineCyclePrev<CR>
 
-vmap <C-t> <Plug>(VTranslate)
+" Новый маппинг для translate.nvim
+vnoremap <C-t> :Translate RU<CR>
 
 nnoremap ,fb <cmd>Telescope buffers<CR>
 nnoremap ,ff <cmd>Telescope find_files<CR>
